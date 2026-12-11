@@ -34,6 +34,7 @@ loader.load('/models/PortoRoom.glb', function(gltf){
     const scene = new THREE.Scene;
     scene.background = new THREE.Color(0x0e0e0e);
     scene.add(gltf.scene);
+    // const mesh = gltf.scene.getObjectByName('');
 
     const light = new THREE.PointLight(0xffffff, 15);
     light.position.set(-3, 9, -3)
