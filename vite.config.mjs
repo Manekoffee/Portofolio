@@ -6,6 +6,6 @@ export default defineConfig({
     outDir: './three-scene-plugin/build',
     emptyOutDir: true,
     manifest: true,
-    rollupOptions: { input: 'src/main.js' }
+    rollupOptions: { input: './main.js' }
   }
 })
