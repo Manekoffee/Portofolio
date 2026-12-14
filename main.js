@@ -13,7 +13,7 @@ loader.load(`${import.meta.env.BASE_URL}models/PortoRoom.glb`, function(gltf){
             console.log(child.name, child.geometry);
         }
 
-        if(['YT_Clickable', 'Insta_Clickable', 'GitHub_Clickable', 'Itch_Clickable', 'Desktop'].includes(child.name)){
+        if(['YT_Clickable', 'Insta_Clickable', 'GitHub_Clickable', 'Itch_Clickable', 'Leg'].includes(child.name)){
             raycasterObject.push(child);
         }
     });
@@ -34,6 +34,16 @@ loader.load(`${import.meta.env.BASE_URL}models/PortoRoom.glb`, function(gltf){
     camera.position.set(-0.4805007840271017, 4.08155560579713, -3.085476193665995);
     camera.rotation.set(0, -4.7, 0);
     scene.add(camera);
+
+    const cameraRotation = {
+        x: camera.rotation.x,
+        y: camera.rotation.y
+    };
+
+    let targetRotationY = cameraRotation.y;
+
+    const panStrength = 0.035;
+    const smoothing = 0.03;
 
     console.log(camera.position);
 
@@ -64,6 +74,8 @@ loader.load(`${import.meta.env.BASE_URL}models/PortoRoom.glb`, function(gltf){
     window.addEventListener('mousemove', (event) => {
         mouse.x = (event.clientX / window.innerWidth) * 2 - 1;
         mouse.y = -(event.clientY / window.innerHeight) * 2 + 1;
+
+        targetRotationY = cameraRotation.y - mouse.x * panStrength;
 
         raycaster.setFromCamera(mouse, camera);
 
@@ -105,6 +117,8 @@ loader.load(`${import.meta.env.BASE_URL}models/PortoRoom.glb`, function(gltf){
 
     function animate(){
         requestAnimationFrame(animate);
+
+        camera.rotation.y = THREE.MathUtils.lerp(camera.rotation.y, targetRotationY, smoothing);
 
         // controls.update();
         window.addEventListener('resize', () => {
