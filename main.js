@@ -12,6 +12,10 @@ loader.load(`${import.meta.env.BASE_URL}models/PortoRoom.glb`, function(gltf){
         if(child.isMesh){
             console.log(child.name, child.geometry);
         }
+
+        if(['YT_Clickable', 'Insta_Clickable', 'GitHub_Clickable', 'Itch_Clickable', 'Desktop'].includes(child.name)){
+            raycasterObject.push(child);
+        }
     });
 
     const renderer = new THREE.WebGLRenderer();
@@ -21,7 +25,6 @@ loader.load(`${import.meta.env.BASE_URL}models/PortoRoom.glb`, function(gltf){
     const scene = new THREE.Scene;
     scene.background = new THREE.Color(0x0e0e0e);
     scene.add(gltf.scene);
-    // const mesh = gltf.scene.getObjectByName('');
 
     const light = new THREE.PointLight(0xffffff, 15);
     light.position.set(-3, 9, -3)
@@ -44,27 +47,64 @@ loader.load(`${import.meta.env.BASE_URL}models/PortoRoom.glb`, function(gltf){
     */
 
     const raycaster = new THREE.Raycaster();
-    const pointer = new THREE.Vector2();
+    const mouse = new THREE.Vector2();
 
-    function onPointerMove(event){
-        pointer.x = (event.clientX / window.innerWidth) * 2 - 1;
-        pointer.y = (event.clientY / window.innerHeight) * 2 + 1;
-    }
+    let hoveredMesh = null;
+
+    const highlightMaterial = new THREE.MeshStandardMaterial({
+        color: 0x00ffff, emissive: 0x00ffff, emissiveIntensity: 0.5
+    });
+
+    const originalMaterials = new Map();
+
+    raycasterObject.forEach(mesh => {
+        originalMaterials.set(mesh, mesh.material);
+    });
+
+    window.addEventListener('mousemove', (event) => {
+        mouse.x = (event.clientX / window.innerWidth) * 2 - 1;
+        mouse.y = -(event.clientY / window.innerHeight) * 2 + 1;
+
+        raycaster.setFromCamera(mouse, camera);
+
+        const intersects = raycaster.intersectObjects(raycasterObject, false);
+
+        const newHoveredMesh = intersects.length ? intersects[0].object : null;
+
+        if(hoveredMesh !== newHoveredMesh){
+            if(hoveredMesh){
+                hoveredMesh.material = originalMaterials.get(hoveredMesh);
+            }
+            if(newHoveredMesh){
+                newHoveredMesh.material = highlightMaterial;
+            }
+            hoveredMesh = newHoveredMesh;
+        }
+        document.body.style.cursor = hoveredMesh ? 'pointer' : 'default';
+    });
+
+    window.addEventListener('click', () => {
+        if(!hoveredMesh){
+            return;
+        }
+
+        const urlsAvailable = {
+            YT_Clickable: '',
+            Insta_Clickable: '',
+            GitHub_Clickable: 'https://github.com/Manekoffee',
+            Itch_Clickable: 'https://necofen.itch.io/',
+            Desktop: ''
+        };
+
+        const urlClick = urls[hoveredMesh.name];
+
+        if(urlClick){
+            window.open(urlClick, '_blank', 'noreferrer');
+        }
+    });
 
     function animate(){
         requestAnimationFrame(animate);
-
-        raycaster.setFromCamera(pointer, camera);
-
-        const intersects = raycaster.intersectObjects(scene.children);
-
-        for(let i = 0; i < intersects.length; i++){
-            intersects[i].object.material.color.set(0xff0000)
-        }
-
-        if(intersects.length > 0){
-            document.body.style.cursor = "pointer"
-        }
 
         // controls.update();
         window.addEventListener('resize', () => {
@@ -80,5 +120,5 @@ loader.load(`${import.meta.env.BASE_URL}models/PortoRoom.glb`, function(gltf){
     animate();
 }, undefined, function(error){
     console.error(error);
-})
+    });
 
