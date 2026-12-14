@@ -1,5 +1,5 @@
-import * as THREE from 'three';
-import {GLTFLoader} from 'three/addons/loaders/GLTFLoader.js';
+import * as THREE from './node_modules/three/';
+import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
 import './style.css'
 import { OrbitControls } from 'three/examples/jsm/Addons.js';
 
