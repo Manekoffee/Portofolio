@@ -96,7 +96,7 @@ loader.load(`${import.meta.env.BASE_URL}models/PortoRoom.glb`, function(gltf){
             Desktop: ''
         };
 
-        const urlClick = urls[hoveredMesh.name];
+        const urlClick = urlsAvailable[hoveredMesh.name];
 
         if(urlClick){
             window.open(urlClick, '_blank', 'noreferrer');
