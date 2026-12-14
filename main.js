@@ -6,7 +6,7 @@ import { OrbitControls } from 'three/examples/jsm/Addons.js';
 const loader = new GLTFLoader();
 const raycasterObject = [];
 
-loader.load('/models/PortoRoom.glb', function(gltf){
+loader.load(`${import.meta.env.BASE_URL}models/PortoRoom.glb`, function(gltf){
     // Note to self: Please don't forget to remove or comment this traversing function
     gltf.scene.traverse((child)=>{
         if(child.isMesh){
