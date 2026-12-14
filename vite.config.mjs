@@ -1,4 +1,5 @@
-import { defineConfig } from 'vite'
+import { defineConfig } from 'vite';
+import * as THREE from "three";
 
 export default defineConfig({
   base: "./",
