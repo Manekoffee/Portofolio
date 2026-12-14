@@ -1,10 +1,15 @@
 {
-  "name": "Portofolio",
   "homepage": "https://manekoffee.github.io/Portofolio/",
   "version": "0.0.0",
   "type": "module",
   "dependencies": {
     "three": "^0.187.0"
+  },
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build",
+    "preview": "vite preview",
+    "deploy": "gh-pages -d dist"
   },
   "devDependencies": {
     "vite": "^8.4.1"

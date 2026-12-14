@@ -1,11 +1,11 @@
 import { defineConfig } from 'vite'
 
 export default defineConfig({
-  base: "/Portofolio",
+  base: "./",
   build: {
     outDir: '../three-scene-plugin/build',
     emptyOutDir: true,
     manifest: true,
-    rollupOptions: { input: 'src/scene.js' }
+    rollupOptions: { input: 'src/main.js' }
   }
 })
