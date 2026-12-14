@@ -1,6 +1,7 @@
 import { defineConfig } from 'vite'
 
 export default defineConfig({
+  base: "/Portofolio",
   build: {
     outDir: '../three-scene-plugin/build',
     emptyOutDir: true,
