@@ -10,10 +10,10 @@ loader.load(`${import.meta.env.BASE_URL}models/PortoRoom.glb`, function(gltf){
     // Note to self: Please don't forget to remove or comment this traversing function
     gltf.scene.traverse((child)=>{
         if(child.isMesh){
-            console.log(child.name, child.geometry);
+            console.log(child.name);
         }
 
-        if(['YT_Clickable', 'Insta_Clickable', 'GitHub_Clickable', 'Itch_Clickable', 'Leg'].includes(child.name)){
+        if(['YT_Clickable', 'Insta_Clickable', 'GitHub_Clickable', 'Itch_Clickable', 'Cube002_1'].includes(child.name)){
             raycasterObject.push(child);
         }
     });
@@ -101,17 +101,25 @@ loader.load(`${import.meta.env.BASE_URL}models/PortoRoom.glb`, function(gltf){
         }
 
         const urlsAvailable = {
-            YT_Clickable: '',
-            Insta_Clickable: '',
+            YT_Clickable: 'https://youtube.com/@necofen',
+            Insta_Clickable: 'https://www.linkedin.com/in/rubben-natanael-3304b4326',
             GitHub_Clickable: 'https://github.com/Manekoffee',
-            Itch_Clickable: 'https://necofen.itch.io/',
-            Desktop: ''
+            Itch_Clickable: 'https://necofen.itch.io/'
         };
 
+        const realPage = {
+            Cube002_1: './mainPortfolio.html'
+        }
+
         const urlClick = urlsAvailable[hoveredMesh.name];
+        const zoomClick = realPage[hoveredMesh.name];
 
         if(urlClick){
             window.open(urlClick, '_blank', 'noreferrer');
+        }
+
+        if(zoomClick){
+            window.open(zoomClick, '_self', 'noreferrer');
         }
     });
 
