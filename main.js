@@ -22,7 +22,7 @@ loader.load(`${import.meta.env.BASE_URL}models/PortoRoom.glb`, function(gltf){
     renderer.setSize(window.innerWidth, window.innerHeight);
     renderer.outputColorSpace = THREE.SRGBColorSpace;
 
-    const scene = new THREE.Scene;
+    let scene = new THREE.Scene;
     scene.background = new THREE.Color(0x0e0e0e);
     scene.add(gltf.scene);
 
@@ -34,7 +34,7 @@ loader.load(`${import.meta.env.BASE_URL}models/PortoRoom.glb`, function(gltf){
     let regexp = /android|iphone|kindle|ipad/i;
     let isMobileDevice = regexp.test(details);
 
-    const camera = new THREE.PerspectiveCamera(50, innerWidth / window.innerHeight, 0.1, 1000);
+    let camera = new THREE.PerspectiveCamera(50, innerWidth / window.innerHeight, 0.1, 1000);
     if(isMobileDevice){
         camera.position.set(3.4805007840271017, 3.88155560579713, -3.085476193665995);
     }
