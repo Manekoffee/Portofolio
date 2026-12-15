@@ -36,7 +36,7 @@ loader.load(`${import.meta.env.BASE_URL}models/PortoRoom.glb`, function(gltf){
 
     const camera = new THREE.PerspectiveCamera(50, innerWidth / window.innerHeight, 0.1, 1000);
     if(isMobileDevice){
-        camera.position.set(1.4805007840271017, 4.08155560579713, -3.085476193665995);
+        camera.position.set(3.4805007840271017, 3.08155560579713, -3.085476193665995);
     }
     else{
         camera.position.set(-0.4805007840271017, 4.08155560579713, -3.085476193665995);
