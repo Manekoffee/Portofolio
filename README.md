@@ -9,3 +9,5 @@ AI Discretion!
 
 AI Usage:
 1. Fixing raycasting so the mouse intersects with ONLY specific mesh
+2. Fully generated .yml file
+3. Leftover cleaning when disposing 3D Scene (Specifically: The Raycast and Mouse Click Event)
