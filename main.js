@@ -124,21 +124,26 @@ loader.load(`${import.meta.env.BASE_URL}models/PortoRoom.glb`, function(gltf){
     });
 
     function animate(){
-        if (resize)
-        requestAnimationFrame(animate);
-
-        camera.rotation.y = THREE.MathUtils.lerp(camera.rotation.y, targetRotationY, smoothing);
-
-        // controls.update();
-        window.addEventListener('resize', () => {
-            camera.aspect = window.innerWidth / window.innerHeight;
+        if(resize(renderer)){
+            camera.aspect = renderer.domElement.clientWidth / renderer.domElement.clientHeight;
             camera.updateProjectionMatrix();
-            renderer.setSize(window.innerWidth, window.innerHeight);
-        }); 
+
+            camera.rotation.y = THREE.MathUtils.lerp(camera.rotation.y, targetRotationY, smoothing);
+
+            // controls.update();  
+        }
+
+        requestAnimationFrame(animate);
         renderer.render(scene, camera);
     };
 
-    function resize(){
+    window.addEventListener('resize', () => {
+        camera.aspect = window.innerWidth / window.innerHeight;
+        camera.updateProjectionMatrix();
+        renderer.setSize(window.innerWidth, window.innerHeight);
+    }); 
+
+    function resize(renderer){
         const canvas = renderer.domElement;
         const width = canvas.clientWidth;
         const height = canvas.clientHeight
