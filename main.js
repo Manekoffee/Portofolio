@@ -30,8 +30,17 @@ loader.load(`${import.meta.env.BASE_URL}models/PortoRoom.glb`, function(gltf){
     light.position.set(-3, 9, -3)
     scene.add(light);    
 
+    let details = navigator.userAgent;
+    let regexp = /android|iphone|kindle|ipad/i;
+    let isMobileDevice = regexp.test(details);
+
     const camera = new THREE.PerspectiveCamera(50, innerWidth / window.innerHeight, 0.1, 1000);
-    camera.position.set(-0.4805007840271017, 4.08155560579713, -3.085476193665995);
+    if(isMobileDevice){
+        camera.position.set(1.4805007840271017, 4.08155560579713, -3.085476193665995);
+    }
+    else{
+        camera.position.set(-0.4805007840271017, 4.08155560579713, -3.085476193665995);
+    }
     camera.rotation.set(0, -4.7, 0);
     scene.add(camera);
 
@@ -124,35 +133,20 @@ loader.load(`${import.meta.env.BASE_URL}models/PortoRoom.glb`, function(gltf){
     });
 
     function animate(){
-        if(resize(renderer)){
-            camera.aspect = renderer.domElement.clientWidth / renderer.domElement.clientHeight;
+        camera.rotation.y = THREE.MathUtils.lerp(camera.rotation.y, targetRotationY, smoothing);    
+        // controls.update();  
+
+        window.addEventListener('resize', () => {
+            camera.aspect = window.innerWidth / window.innerHeight;
             camera.updateProjectionMatrix();
-
-            camera.rotation.y = THREE.MathUtils.lerp(camera.rotation.y, targetRotationY, smoothing);
-
-            // controls.update();  
-        }
+            renderer.setSize(window.innerWidth, window.innerHeight);
+        }); 
 
         requestAnimationFrame(animate);
         renderer.render(scene, camera);
     };
 
-    window.addEventListener('resize', () => {
-        camera.aspect = window.innerWidth / window.innerHeight;
-        camera.updateProjectionMatrix();
-        renderer.setSize(window.innerWidth, window.innerHeight);
-    }); 
-
-    function resize(renderer){
-        const canvas = renderer.domElement;
-        const width = canvas.clientWidth;
-        const height = canvas.clientHeight
-
-        if(canvas.width !== width || canvas.height !== height){
-            renderer.setSize(width, height, false);
-        }
-        return resize;
-    };
+    
 
     document.body.appendChild(renderer.domElement);
     animate();
