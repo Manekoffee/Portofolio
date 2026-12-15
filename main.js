@@ -117,7 +117,7 @@ loader.load(`${import.meta.env.BASE_URL}models/PortoRoom.glb`, function(gltf){
         };
 
         const realPage = {
-            Cube002_1: window.location.href = 'portfolio.html'
+            Cube002_1: window.location.href = './portfolio.html'
         };
 
         const urlClick = urlsAvailable[hoveredMesh.name];
