@@ -135,7 +135,7 @@ loader.load(`${import.meta.env.BASE_URL}models/PortoRoom.glb`, function(gltf){
         window.addEventListener('resize', () => {
             camera.aspect = window.innerWidth / window.innerHeight;
             if(camera.aspect > 1){
-                camera.position.x = 1.4805007840271017;
+                camera.position.x = 1.4805007840271017 / camera.aspect;
             }
             camera.updateProjectionMatrix();
             renderer.setSize(window.innerWidth, window.innerHeight);
