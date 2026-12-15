@@ -80,10 +80,9 @@ loader.load(`${import.meta.env.BASE_URL}models/PortoRoom.glb`, function(gltf){
         originalMaterials.set(mesh, mesh.material);
     });
 
-    window.addEventListener('mousemove', (event) => {
+    function onMouseMove(event){
         mouse.x = (event.clientX / window.innerWidth) * 2 - 1;
         mouse.y = -(event.clientY / window.innerHeight) * 2 + 1;
-
         targetRotationY = cameraRotation.y - mouse.x * panStrength;
 
         raycaster.setFromCamera(mouse, camera);
@@ -102,9 +101,9 @@ loader.load(`${import.meta.env.BASE_URL}models/PortoRoom.glb`, function(gltf){
             hoveredMesh = newHoveredMesh;
         }
         document.body.style.cursor = hoveredMesh ? 'pointer' : 'default';
-    });
+    }
 
-    window.addEventListener('click', () => {
+    function onClick(event){
         if(!hoveredMesh){
             return;
         }
@@ -117,7 +116,7 @@ loader.load(`${import.meta.env.BASE_URL}models/PortoRoom.glb`, function(gltf){
         };
 
         const realPage = {
-            Cube002_1: window.location.href = './portfolio.html'
+            Cube002_1: active3D = false
         };
 
         const urlClick = urlsAvailable[hoveredMesh.name];
@@ -130,7 +129,41 @@ loader.load(`${import.meta.env.BASE_URL}models/PortoRoom.glb`, function(gltf){
         if(zoomClick){
             window.open(zoomClick, '_self', 'noreferrer');
         }
-    });
+    }
+
+    window.addEventListener('mousemove', onMouseMove);
+    window.addEventListener('click', onClick);
+
+    let active3D = true;
+
+    function disposeEverything(){
+        cancelAnimationFrame(animate);
+        renderer.clear();
+
+        document.body.style.cursor = 'default';
+
+        window.removeEventListener('mousemove', onMouseMove);
+        window.removeEventListener('click', onClick);
+
+        scene.traverse((child) =>{
+            if(child.mesh){
+                child.mesh.dispose();
+            }
+            if(child.material){
+                const mats = Array.isArray(child.material) ? child.material : [child.material];
+                mats.forEach((m) => {
+                    m.map?.dispose(); m.dispose();
+                })
+            }
+        })
+
+        scene.clear();
+        scene = null;
+        camera = null;
+        renderer.dispose();
+        renderer.domElement.remove();
+        return;
+    }
 
     function animate(){
         camera.rotation.y = THREE.MathUtils.lerp(camera.rotation.y, targetRotationY, smoothing);    
@@ -142,7 +175,12 @@ loader.load(`${import.meta.env.BASE_URL}models/PortoRoom.glb`, function(gltf){
             renderer.setSize(window.innerWidth, window.innerHeight);
         }); 
 
+        if(!active3D){
+            disposeEverything();
+        }
+
         requestAnimationFrame(animate);
+
         renderer.render(scene, camera);
     };
 
