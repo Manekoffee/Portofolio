@@ -18,10 +18,7 @@ loader.load(`${import.meta.env.BASE_URL}models/PortoRoom.glb`, function(gltf){
         }
     });
 
-    const isMobile = matchMedia('(pointer: coars)').matches;
-
-    const renderer = new THREE.WebGLRenderer({antialias: !isMobile});
-    renderer.setPixelRatio(Math.min(window.devicePixelRatio, isMobile ? 1.5 : 2));
+    const renderer = new THREE.WebGLRenderer();
     renderer.setSize(window.innerWidth, window.innerHeight);
     renderer.outputColorSpace = THREE.SRGBColorSpace;
 
@@ -127,6 +124,7 @@ loader.load(`${import.meta.env.BASE_URL}models/PortoRoom.glb`, function(gltf){
     });
 
     function animate(){
+        if (resize)
         requestAnimationFrame(animate);
 
         camera.rotation.y = THREE.MathUtils.lerp(camera.rotation.y, targetRotationY, smoothing);
@@ -134,15 +132,22 @@ loader.load(`${import.meta.env.BASE_URL}models/PortoRoom.glb`, function(gltf){
         // controls.update();
         window.addEventListener('resize', () => {
             camera.aspect = window.innerWidth / window.innerHeight;
-            if(camera.aspect > 1){
-                camera.position.x = 1.4805007840271017 / camera.aspect;
-            }
             camera.updateProjectionMatrix();
             renderer.setSize(window.innerWidth, window.innerHeight);
         }); 
         renderer.render(scene, camera);
+    };
 
-    }
+    function resize(){
+        const canvas = renderer.domElement;
+        const width = canvas.clientWidth;
+        const height = canvas.clientHeight
+
+        if(canvas.width !== width || canvas.height !== height){
+            renderer.setSize(width, height, false);
+        }
+        return resize;
+    };
 
     document.body.appendChild(renderer.domElement);
     animate();
