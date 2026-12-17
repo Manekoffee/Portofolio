@@ -21,7 +21,9 @@
 @media (max-width: 600px) {
 
     .first-border-text-panel {
-        width: 96%;
+        width: 1200px;
+        max-width: none;
+        flex-shrink: 0;
     }
 
     .title-bar {
@@ -95,6 +97,7 @@ html, body {
   display: flex;
   justify-content: center;
   align-items: flex-start;
+  overflow-x: hidden;
 }
 
 #page-2d{

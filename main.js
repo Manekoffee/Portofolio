@@ -188,6 +188,15 @@ loader.load(`${import.meta.env.BASE_URL}models/PortoRoom.glb`, function(gltf){
             camera.aspect = window.innerWidth / window.innerHeight;
             camera.updateProjectionMatrix();
             renderer.setSize(window.innerWidth, window.innerHeight);
+
+            const panel = document.querySelector('.first-border-text-panel');
+            if(panel && window.innerWidth <= 768){
+                const scale = (window.innerWidth * 0.96) / 1200;
+                panel.style.zoom = scale;
+            }
+            else if(panel){
+                panel.style.zoom = 1;
+            }
         }); 
 
         animationID = requestAnimationFrame(animate);
