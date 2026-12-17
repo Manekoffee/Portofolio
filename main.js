@@ -65,6 +65,17 @@ loader.load(`${import.meta.env.BASE_URL}models/PortoRoom.glb`, function(gltf){
     }) 
     */
 
+    const page3D = document.getElementById('page-3d');
+    const page2D = document.getElementById('page-2d');
+
+    function onPageSwitch(page){
+        if(page == '2d'){
+            disposeEverything();
+            page3D.style.display = 'none';
+            page2D.style.display = 'block';
+        }
+    }
+
     const raycaster = new THREE.Raycaster();
     const mouse = new THREE.Vector2();
 
@@ -116,7 +127,7 @@ loader.load(`${import.meta.env.BASE_URL}models/PortoRoom.glb`, function(gltf){
         };
 
         const realPage = {
-            Cube002_1: active3D = false
+            Cube002_1: () => onPageSwitch('2d')
         };
 
         const urlClick = urlsAvailable[hoveredMesh.name];
@@ -127,17 +138,19 @@ loader.load(`${import.meta.env.BASE_URL}models/PortoRoom.glb`, function(gltf){
         }
 
         if(zoomClick){
-            window.open(zoomClick, '_self', 'noreferrer');
+            zoomClick();
+            document.getElementById('reload-the-page').addEventListener('click', () => {
+                location.reload();
+            });
+            disposeEverything();
         }
     }
 
     window.addEventListener('mousemove', onMouseMove);
     window.addEventListener('click', onClick);
 
-    let active3D = true;
-
     function disposeEverything(){
-        cancelAnimationFrame(animate);
+        cancelAnimationFrame(animationID);
         renderer.clear();
 
         document.body.style.cursor = 'default';
@@ -165,6 +178,8 @@ loader.load(`${import.meta.env.BASE_URL}models/PortoRoom.glb`, function(gltf){
         return;
     }
 
+    let animationID;
+
     function animate(){
         camera.rotation.y = THREE.MathUtils.lerp(camera.rotation.y, targetRotationY, smoothing);    
         // controls.update();  
@@ -175,16 +190,10 @@ loader.load(`${import.meta.env.BASE_URL}models/PortoRoom.glb`, function(gltf){
             renderer.setSize(window.innerWidth, window.innerHeight);
         }); 
 
-        if(!active3D){
-            disposeEverything();
-        }
-
-        requestAnimationFrame(animate);
+        animationID = requestAnimationFrame(animate);
 
         renderer.render(scene, camera);
     };
-
-    
 
     document.body.appendChild(renderer.domElement);
     animate();
