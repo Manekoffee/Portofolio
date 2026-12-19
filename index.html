@@ -22,8 +22,8 @@
 
     <div id="page-2d" style="display: none;">
         <div class="background">
-            <div class="first-border-text-panel">
-                <main class="text-panel">
+            <main class="first-border-text-panel">
+                <div class="text-panel">
                     <header class="title-bar">
                         <div class="text-title-bar">README.TXT</div>
                         <div class="window-ctrl">
@@ -34,30 +34,95 @@
                     </header>
                     <body>
                         <div class="menu-bar">
-                            <span>File</span>
-                            <span>Edit</span> 
-                            <span>Search</span>
-                            <span>View</span>
-                            <span>Document</span>
-                            <span>Help</span>
+                            <button class="menu-btn">About Me</button>
+                            <button class="menu-btn">Skills</button> 
+                            <button class="menu-btn">Projects</button>
+                            <button class="menu-btn">Experience</button>
+                            <button class="menu-btn">Personality</button>
+                            <button class="menu-btn">Contact</button>
                         </div>
                         <div class="white-box">
-                            <p>
-                                About Me!<br>
-                                My name is Rubben Natanael Kuswanda<br>
-                                Software Engineer Undergraduate
-                            </p>
+                            <div class="section active" id="about-me">
+                                <b class="heading-white-box">
+                                    About Me!<br>
+                                    ---------------<br>
+                                </b>
+                                <p class="body-white-box">
+                                    My name is Rubben Natanael Kuswanda, a Software Engineer Undergraduate<br>
+                                    I have interest on Game Development and UI Design.<br>
+                                    My favorite design is, as you can see, retro style UI!<br>
+                                </p>
+                            </div>
+                            <div class="section" id="skills">
+                                <b class="heading-white-box">
+                                    My Skills!<br>
+                                    ---------------<br>
+                                </b>
+                                <p class="body-white-box">
+                                    1. Figma<br>
+                                    2. HTML<br>
+                                    3. CSS<br>
+                                    4. JS<br>
+                                    5. Vite - If you want to count this<br>
+                                    6. ThreeJS - Technically still learning as you can see what most of my AI usage about in README.md<br>
+                                    7. GDScript<br>
+                                    8. Linux (Mint, Debian, Fedora, Arch, CachyOS, Void Linux)<br>
+                                </p>
+                            </div>
+                            <div class="section" id="projects">
+                                <b class="heading-white-box">
+                                    Projects<br>
+                                    ---------------<br>
+                                </b>
+                                <p class="body-white-box">
+                                    1. Minima - Game<br>
+                                    A simple game i made for a gamejam with the theme minimalist created with Godot. 
+                                    You play as a cube platforming stage to stage. Unfortunately as my first solo game, it has a lot of bugs.<br>
+                                    <br>
+                                    Here's the link: 
+                                    <a href="https://necofen.itch.io/minima">Minima</a>
+                                    <br><br>
+                                    2. Lucidity - Game<br>
+                                    This is the very first game i take involvement in. It's a tower defense game about a group wandering through dreamlike landscape 
+                                    The game is unfortunately unreadable(story) because of a game breaking bug, as it won't load the visual novel part of the game. 
+                                    I made this with my friends. I work in direction and story department.<br>
+                                    <br>
+                                    Here's the link: 
+                                    <a href="https://github.com/MikhaelAdam/TowerDefGame">Lucidity</a>
+                                    <br><br>
+                                    3. Dream Escape - Game<br>
+                                    This is my second gamejam which i decide to enter along with one of my friend. I work on the code while my friend worked 
+                                    on the assets and music. This game was supposed to have a little story in it, which helps with the puzzle 
+                                    but time constraint became a challenge and it was cut from the final product. There's still some things that could
+                                    be fixed, but overall it is playable.<br>
+                                    <br>
+                                    Here's the link: 
+                                    <a href="https://necofen.itch.io/dream-escape">Dream Escape</a>
+                                    <br><br>
+                                    4. Project Carmine - Game<br>
+                                    This is my latest project involvement. I made this with 3 friends for a group college project in Venture Creation course. 
+                                    It's a horror game and it works as intended, although, once again, deadline became a challenge as there were many 
+                                    contents that were cut from the demo. There's no clear plan on finishing the game, since all four of us(me and my friends) 
+                                    have our own things to do. In this project, i work in 3D assets (specifically Map, Main Character model and animation), 
+                                    Concept Design, Story(cut content), and Marketing. <br>
+                                    <br>
+                                    Here's the link: 
+                                    <a href="https://github.com/ILOLB4suyo/horror-cre-ven">Project Carmine</a>
+
+                                </p>
+                            </div>
                         </div>
                         <button id="reload-the-page" class="buttonWin">
                             Back to 3D
                         </button>
                     </body>
-                </main>
-            </div>
+                </div>
+            </main>
         </div>
     </div>
 
     <script type="module" src="main.js"></script>
+    <script type="module" src="button.js"></script>
 </body>
 
 </html>
