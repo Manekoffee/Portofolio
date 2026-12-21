@@ -21,9 +21,15 @@
 @media (max-width: 600px) {
 
     .first-border-text-panel {
-        width: 1200px;
-        max-width: none;
-        flex-shrink: 0;
+        width: 100%;
+        max-width: 100%;
+        min-width: 0;
+        flex-shrink: 1;
+    }
+
+    .text-panel{
+      width: 100%;
+      min-width: 0;
     }
 
     .title-bar {
@@ -31,7 +37,7 @@
         font-size: 18px;
     }
 
-    .window-controls button {
+    .window-ctrl button {
         width: 22px;
         height: 22px;
     }
@@ -103,7 +109,7 @@ html, body {
 #page-2d{
   width: 100%;
   min-height: 100vh;
-  overflow-y: auto;
+  overflow-y: scroll;
   background: rgba(0, 128, 128, 1);
   color: black;
 }
@@ -119,10 +125,10 @@ html, body {
 }
 
 .text-panel{
-  min-height: auto;
+  height: 100%;
   max-height: 100vh;
-  min-width: 100%;
-  width: inherit;
+  min-width: 0;
+  width: 100%;
   display: flex;
   font-family: 'w95fa', normal;
   border: 3px solid rgba(195, 195, 195);
@@ -163,11 +169,22 @@ html, body {
 .menu-bar{
   display: flex;
   flex-direction: row;
+  flex-wrap: nowrap;
   align-items: center;
   gap: 0px;
+  min-height: 30px;
   width: 100%;
   font-size: clamp(18px, 2.5vw, 26px);
   color: black;
+  scrollbar-width: thin;
+}
+
+.panel-content{
+  flex: 1;
+  flex-direction: column;
+  min-height: 0;
+  display: flex;
+  overflow-y: hidden;
 }
 
 .menu-btn.active{
@@ -179,18 +196,22 @@ html, body {
 }
 
 .menu-btn{
+  flex-shrink: 0;
+  white-space: nowrap;
   border-top: 2px solid #fff;
   border-left: 2px solid #fff;
   border-right: 2px solid #404040;
   border-bottom: 2px solid #404040;
   padding: 4px 10px;
+  cursor: pointer;
 }
 
 .white-box{
   display: flex;
+  flex: 1;
   width: auto;
-  min-height: auto;
-  max-height: 85vh;
+  min-height: 0;
+  max-height: none;
   justify-self: center;
   border: 2px solid #000;
   position: relative;
@@ -212,15 +233,20 @@ html, body {
 
 .section.active {
     display: block;
-    overflow: scroll;
+    flex: 1;
+    min-height: 0;
+    width: 100%;
+    overflow: auto;
 }
 
 .buttonWin{
   display: flex;
+  align-self: flex-start;
+  flex-shrink: 0;
+  flex-direction: column;
   width: fit-content;
   max-height: inherit;
   margin-top: 5px;
-  flex-direction: column;
   background: #c0c0c0;
   color: #000;
   border-top: 2px solid #fff;
