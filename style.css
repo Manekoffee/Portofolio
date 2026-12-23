@@ -118,6 +118,7 @@ html, body {
   width: 80%;
   max-width: 1200px;
   min-width: 0;
+  height: 100vh;
   border: 2px solid rgba(195, 195, 195);
   border-right: 3px solid #000;
   display: flex;
@@ -217,6 +218,19 @@ html, body {
   position: relative;
   background: #fff;
   color: #000;
+}
+
+.timeline{
+  margin-left: 1%;
+  border-left: 2px solid #000;
+  font-size: clamp(14px, 22.5vw, 24px);
+  font-weight: bold;
+}
+
+.timeline-body{
+  margin-left: 2%;
+  font-size: clamp(14px, 22.5vw, 24px);
+  font-weight: normal;
 }
 
 .heading-white-box{
